@@ -14,11 +14,11 @@ for ((i=1;i<=num_runs;i++)); do
     run_dir="${destination}/run-${i}"
     mkdir ${run_dir}
     ${script_dir}/test.sh ${queries_file} ${run_dir}
-    tail -n+2 ${run_dir}/constant-throttling-1200.csv | sed "s/\$/,constant-throttling-1200,${i}/" >> ${full_probes_file}
-    tail -n+2 ${run_dir}/constant-throttling-900.csv | sed "s/\$/,constant-throttling-900,${i}/" >> ${full_probes_file}
+    tail -n+2 ${run_dir}/constant-throttling-1500.csv | sed "s/\$/,constant-throttling-1500,${i}/" >> ${full_probes_file}
+    tail -n+2 ${run_dir}/constant-throttling-2205.csv | sed "s/\$/,constant-throttling-2205,${i}/" >> ${full_probes_file}
     tail -n+2 ${run_dir}/no-throttling.csv | sed "s/\$/,no-throttling,${i}/" >> ${full_probes_file}
     tail -n+2 ${run_dir}/throttling-plan.csv | sed "s/\$/,throttling-plan,${i}/" >> ${full_probes_file}
     tail -n+2 ${run_dir}/throttling-plan-mem-idle.csv | sed "s/\$/,throttling-plan-mem-idle,${i}/" >> ${full_probes_file}
-    tail -n+2 ${run_dir}/throttling-plan-mem-idle-1200.csv | sed "s/\$/,throttling-plan-mem-idle-1200,${i}/" >> ${full_probes_file}
+    tail -n+2 ${run_dir}/throttling-plan-mem-idle-2205.csv | sed "s/\$/,throttling-plan-mem-idle-2205,${i}/" >> ${full_probes_file}
     tail -n+2 ${run_dir}/geepafs.csv | sed "s/\$/,geepafs,${i}/" >> ${full_probes_file}
 done

@@ -2,11 +2,11 @@
 
 // TODO At the time of writing this, these values are based on a V100. A general purpose approach is needed.
 std::array<unsigned int, 5> const ComputeMode::default_frequencies = {
-  155,
-  900,
-  1200,
-  1530,
-  1530,
+  210,
+  1500,
+  2205,
+  3105,
+  3105,
 };
 
 std::array<std::string, 5> const ComputeMode::names = {

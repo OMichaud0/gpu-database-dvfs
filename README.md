@@ -19,6 +19,6 @@ cd sirius/
 cd ..
 mkdir -p results/caching/
 cd sirius
-../scripts/full-test.sh 20 ./tpch-queries-run-16.sql ../results/caching
+../scripts/full-test.sh 20 ./tpch-queries-run-32.sql ../results/caching
 ```
 

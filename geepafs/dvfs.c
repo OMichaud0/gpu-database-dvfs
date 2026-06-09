@@ -22,7 +22,7 @@ SOFTWARE.
 
  * GPU Energy-Efficient and Performance-Assured Frequency Scaling (GEEPAFS) policy program.
  * This program reads NVIDIA GPU metrics and tunes the GPU frequency using the NVML tool.
- 
+
  * Select the correct GPU type by editing the following "#define" lines.
  * Run "make" to compile this code. Note that "CUDA_PATH" in Makefile may need to be updated.
  * Run with default settings by the command "sudo ./dvfs mod Assure p90".
@@ -36,8 +36,9 @@ SOFTWARE.
 // ("v100-maxq" is V100 GPU with TDP 163 W; "v100-300w" is V100 GPU with TDP 300 W; "a100-insp" is A100 GPU with TDP 400 W.)
 
 //#define MACHINE "v100-maxq"
-#define MACHINE "v100-300w"
+//#define MACHINE "v100-300w"
 //#define MACHINE "a100-insp"
+#define MACHINE "rtx5000-ada"
 
 // Other GPU types are not directly supported so far. To use this code for another GPU type,
 // constants minSetFreq, freqAvgEff, maxFreq, setMemFreq, numAvailableFreqs, numProbFreq, probFreqs,
@@ -215,18 +216,33 @@ void getAvailableFreqs(int* availableFreqs, int numAvailableFreqs) // get all av
     }
     else if (strcmp(MACHINE, "a100-insp") == 0)
     {
-	    int idx = 1;
-	    int freq = 210;
-	    availableFreqs[0] = freq;
-	    while (freq <= 1410)
-	    {
-	        freq += 15;
-	        if (freq <= 1410)
-	        {
-		    availableFreqs[idx] = freq;
-		    idx += 1;
-	        }
-	    }
+            int idx = 1;
+            int freq = 210;
+            availableFreqs[0] = freq;
+            while (freq <= 1410)
+            {
+                freq += 15;
+                if (freq <= 1410)
+                {
+                    availableFreqs[idx] = freq;
+                    idx += 1;
+                }
+            }
+    }
+    else if (strcmp(MACHINE, "rtx5000-ada") == 0)
+    {
+            int idx = 1;
+            int freq = 210;
+            availableFreqs[0] = freq;
+            while (freq <= 3105)
+            {
+                freq += 15;
+                if (freq <= 3105)
+                {
+                    availableFreqs[idx] = freq;
+                    idx += 1;
+                }
+            }
     }
 }
 
@@ -268,6 +284,16 @@ int main(int argc, char* argv[])
         probFreqs[1] = 1215;
         probFreqs[2] = 1320;
         probFreqs[3] = 1410;
+    }
+    else if (strcmp(MACHINE, "rtx5000-ada") == 0)
+    {
+        minSetFreq = 1500; freqAvgEff = 1500; maxFreq = 3105; setMemFreq = 8551; numAvailableFreqs = 194;
+        numProbFreq = 5;
+        probFreqs[0] = 1500; // frequency values for probing.
+        probFreqs[1] = 1845;
+        probFreqs[2] = 2205;
+        probFreqs[3] = 2550;
+        probFreqs[4] = 3105;
     }
 
     const char *allArg = "mod for modulate";
@@ -337,13 +363,13 @@ int main(int argc, char* argv[])
     }
     result = nvmlInit_v2();
     if (NVML_SUCCESS != result)
-    { 
+    {
         printf("Failed to initialize NVML: %s\n", nvmlErrorString(result));
         return 1;
     }
     result = nvmlDeviceGetCount(&device_count);
     if (NVML_SUCCESS != result)
-    { 
+    {
         printf("Failed to query GPU count: %s\n", nvmlErrorString(result));
         goto Error;
     }
@@ -434,7 +460,7 @@ int main(int argc, char* argv[])
     {
         result = nvmlDeviceGetHandleByIndex(i, &device);
         if (NVML_SUCCESS != result)
-        { 
+        {
             printf("Failed to get handle for GPU %u: %s\n", i, nvmlErrorString(result));
             goto Error;
         }
@@ -451,7 +477,7 @@ int main(int argc, char* argv[])
         {
             printf("\t\t Failed to reset locked frequency for GPU %u: %s\n", i, nvmlErrorString(result));
             goto Error;
-        } 
+        }
 
         result = nvmlDeviceResetApplicationsClocks(device);
         if (NVML_ERROR_NO_PERMISSION == result)
@@ -462,7 +488,7 @@ int main(int argc, char* argv[])
         {
             printf("\t\t Failed to reset application frequency for GPU %u: %s\n", i, nvmlErrorString(result));
             goto Error;
-        } 
+        }
         else if (NVML_SUCCESS == result)
         {
             printf("device %u. ", i);
@@ -488,7 +514,7 @@ int main(int argc, char* argv[])
         {
             result = nvmlDeviceGetHandleByIndex(i, &device);
             if (NVML_SUCCESS != result)
-            { 
+            {
                 printf("Failed to get handle for GPU %u: %s\n", i, nvmlErrorString(result));
                 goto Error;
             }
@@ -496,7 +522,7 @@ int main(int argc, char* argv[])
             // get gpu utilization rate (including gmem bandwidth util).
             result = nvmlDeviceGetUtilizationRates(device, &util);
             if (NVML_SUCCESS != result)
-            { 
+            {
                 printf("Failed to get utilization rate for GPU %u: %s\n", i, nvmlErrorString(result));
                 goto Error;
             }
@@ -504,7 +530,7 @@ int main(int argc, char* argv[])
             // get gpu frequency.
             result = nvmlDeviceGetClockInfo(device, 1, &freq);// 1 refers to SM domain.
             if (NVML_SUCCESS != result)
-            { 
+            {
                 printf("Failed to get clock frequency for GPU %u: %s\n", i, nvmlErrorString(result));
                 goto Error;
             }
@@ -690,7 +716,7 @@ int main(int argc, char* argv[])
                     {
                         printf("\t\t Failed to set frequency for GPU %u: %s\n", i, nvmlErrorString(result));
                         goto Error;
-                    } 
+                    }
                     else if (NVML_SUCCESS == result && printUtil)
                     {
                         printf("%u, %u, %u, %u, %u, ", util.gpu, util.memory, power, freq, setFreq);
@@ -1170,7 +1196,7 @@ int main(int argc, char* argv[])
     {
         result = nvmlDeviceGetHandleByIndex(i, &device);
         if (NVML_SUCCESS != result)
-        { 
+        {
             printf("Failed to get handle for GPU %u: %s\n", i, nvmlErrorString(result));
             goto Error;
         }
@@ -1184,7 +1210,7 @@ int main(int argc, char* argv[])
         {
             printf("\t\t Failed to reset locked frequency for GPU %u: %s\n", i, nvmlErrorString(result));
             goto Error;
-        } 
+        }
 
         result = nvmlDeviceResetApplicationsClocks(device);
         if (NVML_ERROR_NO_PERMISSION == result)
@@ -1195,7 +1221,7 @@ int main(int argc, char* argv[])
         {
             printf("\t\t Failed to reset application frequency for GPU %u: %s\n", i, nvmlErrorString(result));
             goto Error;
-        } 
+        }
         else if (NVML_SUCCESS == result)
         {
             printf("device %u. ", i);

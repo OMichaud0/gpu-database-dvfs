@@ -1,6 +1,8 @@
 #ifndef THROTTLING_CONFIG_HPP
 #define THROTTLING_CONFIG_HPP
 
+#include <cstdint>
+
 class ThrottlingConfig {
   public:
     const bool enable_memcpy_throttling;
@@ -11,14 +13,14 @@ class ThrottlingConfig {
     const bool enable_force_throttling;
     const bool enable_idle_throttling;
     const unsigned int default_frequency;
-  
+
   public:
     static ThrottlingConfig& get() {
       static ThrottlingConfig c;
       return c;
     }
-  
-  public: 
+
+  public:
     ThrottlingConfig();
     ThrottlingConfig(ThrottlingConfig const&) = delete;
     ~ThrottlingConfig();

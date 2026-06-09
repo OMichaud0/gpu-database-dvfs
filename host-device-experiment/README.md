@@ -5,6 +5,6 @@ This is a simple experiment that tests how host to device data transfers behave 
 ## Execution
 
 ```
-python3 test_gpu_freqs.py --gpu_freqs 1530 1500 1402 1297 1200 1102 997 900 877 802 697 600 502 397 300 --task h2d --h2d_num_ops_per_iteration 10 --h2d_numel 67108864
+python3 test_gpu_freqs.py --gpu_freqs 3105 2895 2700 2595 2505 2400 2295 2205 2100 1995 1905 1695 1500 1305 1095 795 495 210 --task h2d --h2d_num_ops_per_iteration 15 --h2d_numel 536870912
 ```
 
