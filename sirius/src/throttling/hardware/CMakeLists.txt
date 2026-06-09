@@ -1,0 +1,19 @@
+set (CMAKE_BUILD_TYPE Debug)
+set(EXTENSION_SOURCES
+	${EXTENSION_SOURCES}
+	${CMAKE_CURRENT_SOURCE_DIR}/built_in_workloads.cpp
+	${CMAKE_CURRENT_SOURCE_DIR}/compute_mode.cpp
+	${CMAKE_CURRENT_SOURCE_DIR}/controller.cpp
+	${CMAKE_CURRENT_SOURCE_DIR}/frequency_measurement.cpp
+	${CMAKE_CURRENT_SOURCE_DIR}/gpu.cpp
+	${CMAKE_CURRENT_SOURCE_DIR}/known_operators.cpp
+	${CMAKE_CURRENT_SOURCE_DIR}/measurements.cpp
+	${CMAKE_CURRENT_SOURCE_DIR}/probe.cpp
+	${CMAKE_CURRENT_SOURCE_DIR}/range_search.cpp
+	${CMAKE_CURRENT_SOURCE_DIR}/scheduler.cpp
+	${CMAKE_CURRENT_SOURCE_DIR}/tasks.cpp
+	${CMAKE_CURRENT_SOURCE_DIR}/throttling_config.cpp
+	${CMAKE_CURRENT_SOURCE_DIR}/throttling_utils.cpp
+	${CMAKE_CURRENT_SOURCE_DIR}/workload.cpp
+	PARENT_SCOPE
+)
